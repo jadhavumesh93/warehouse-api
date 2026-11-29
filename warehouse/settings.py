@@ -102,6 +102,7 @@ REST_FRAMEWORK = {
     "DEFAULT_RENDERER_CLASSES": (
         "rest_framework.renderers.JSONRenderer",
     ),
+    "EXCEPTION_HANDLER": "app.exceptions.custom_exception_handler",
 }
 
 SIMPLE_JWT = {

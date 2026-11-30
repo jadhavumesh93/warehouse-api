@@ -1,28 +1,17 @@
 from rest_framework.permissions import BasePermission
 
-
-def is_admin(user) -> bool:
-    """True iff the user is a superuser or has role 'admin'.
-
-    Treat superusers as admins everywhere so a freshly created superuser can
-    manage the app without needing a role field updated. Mirrors the
-    User.save() override in models.py.
-    """
+def is_admin(user):
     if not user or not user.is_authenticated:
         return False
-    return bool(getattr(user, "is_superuser", False) or getattr(user, "role", None) == "admin")
+    return user.is_superuser or user.role == "admin"
 
 
-def has_role(user, *roles: str) -> bool:
-    """True iff the user is authenticated and has one of `roles`.
-
-    Superusers pass every role check (consistent with is_admin).
-    """
+def has_role(user, *roles):
     if not user or not user.is_authenticated:
         return False
-    if getattr(user, "is_superuser", False):
+    if user.is_superuser:
         return True
-    return getattr(user, "role", None) in roles
+    return user.role in roles
 
 
 class IsAdmin(BasePermission):

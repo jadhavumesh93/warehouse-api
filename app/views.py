@@ -10,7 +10,7 @@ from rest_framework_simplejwt.tokens import RefreshToken
 
 from app.models import OccupancySnapshot, Pallet, Shuttle, StorageLocation
 from app.permissions import IsAdmin, IsAdminOrAuditor, IsAdminOrTechnician
-from app.serializers import (
+from app.serializer import (
     LocationCellSerializer,
     PalletDetailSerializer,
     ShuttleSerializer,
